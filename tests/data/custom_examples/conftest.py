@@ -4,6 +4,7 @@ from pytest import param, mark
 from . import GroupPriorityBehaviour
 from . import MultipleActionVars
 from . import MultiplePattern
+from . import StackedFormula
 
 custom_test_data = [
         param(GroupPriorityBehaviour,
@@ -12,4 +13,6 @@ custom_test_data = [
               id="MultipleActionVars"),
         param(MultiplePattern,
               id="MultiplePattern"),
+        param(StackedFormula,
+              id="StackedFormula"),
         ]

@@ -1,0 +1,18 @@
+Document (
+    Prefix(ex <http://example.org/example#>)
+    Prefix(xs <http://www.w3.org/2001/XMLSchema#>) 
+
+    Group (
+      Forall ?X such that
+        ?X[ex:status -> "gold"] 
+        Not (
+          Exists ?Y ( And (
+              ?X[ex:a -> ?Y]
+              Not (?X[ex:b -> ?Y])
+          ))
+        )
+      (
+         Do (Assert (?X[ex:discount -> "10"]))
+      )
+    )
+)
