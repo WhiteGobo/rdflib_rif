@@ -1,0 +1,32 @@
+@prefix ns1: <http://www.w3.org/2007/rif#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+[] a ns1:Document ;
+    ns1:payload [ a ns1:Group ;
+            ns1:sentences ( [ a ns1:Forall ;
+                        ns1:formula [ a ns1:Implies ;
+                                ns1:if [ a ns1:Atom ;
+                                        ns1:args ( [ a ns1:List ;
+                                                    ns1:items ( [ a ns1:Var ;
+                                                                ns1:varname "X" ] ) ;
+                                                    ns1:rest [ a ns1:Var ;
+                                                            ns1:varname "rest" ] ] ) ;
+                                        ns1:op [ a ns1:Const ;
+                                                ns1:constIRI "http://example.org/example#bigger-list"^^xsd:anyURI ] ] ;
+                                ns1:then [ a ns1:Atom ;
+                                        ns1:args ( [ a ns1:Var ;
+                                                    ns1:varname "rest" ] ) ;
+                                        ns1:op [ a ns1:Const ;
+                                                ns1:constIRI "http://example.org/example#smaller-list"^^xsd:anyURI ] ] ] ;
+                        ns1:vars ( [ a ns1:Var ;
+                                    ns1:varname "X" ] [ a ns1:Var ;
+                                    ns1:varname "rest" ] ) ] [ a ns1:Atom ;
+                        ns1:args ( [ a ns1:Const ;
+                                    ns1:value 1 ] [ a ns1:Const ;
+                                    ns1:value 2 ] [ a ns1:Const ;
+                                    ns1:value 3 ] [ a ns1:Const ;
+                                    ns1:value 4 ] ) ;
+                        ns1:op [ a ns1:Const ;
+                                ns1:constIRI "http://example.org/example#bigger-list"^^xsd:anyURI ] ] ) ] .
+

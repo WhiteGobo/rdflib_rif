@@ -5,6 +5,7 @@ from . import GroupPriorityBehaviour
 from . import MultipleActionVars
 from . import MultiplePattern
 from . import StackedFormula
+from . import OpenlistAsPattern
 
 custom_test_data = [
         param(GroupPriorityBehaviour,
@@ -15,4 +16,6 @@ custom_test_data = [
               id="MultiplePattern"),
         param(StackedFormula,
               id="StackedFormula"),
+        param(OpenlistAsPattern,
+              id="OpenlistAsPattern"),
         ]
