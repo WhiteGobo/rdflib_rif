@@ -35,6 +35,7 @@ setuptools.setup(
             'rif/xml = rdflib_rif:RIFXMLParser',
             'rifps = rdflib_rif:RIFMarkupParser',
             'RIFPRD-PS = rdflib_rif:RIFMarkupParser',
+            'RIFBLD-PS = rdflib_rif:RIFMarkupParser',
         ],
     },
 
