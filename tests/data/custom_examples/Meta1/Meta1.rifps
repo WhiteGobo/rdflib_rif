@@ -1,0 +1,4 @@
+Document (
+ Prefix(dc  <http://purl.org/dc/elements/1.1/>)
+ (* _group[dc:description -> "Some description of a group"] *) Group ()
+)

@@ -310,7 +310,7 @@ official_test_data = [
     param(Core_PET_Modeling_Brain_Anatomy_conclusion,
           id="Core_PET_Modeling_Brain_Anatomy_conclusion"),
     param(Core_PET_Modeling_Brain_Anatomy_premise,
-          marks=mark.skip("rif xml cant process meta correctly"),
+          marks=mark.xfail(reason="rif xml cant process meta correctly"),
           id="Core_PET_Modeling_Brain_Anatomy_premise"),
     param(Core_PET_OWL_Combination_Vocabulary_Separation_Inconsistency_1_conclusion,
           id="Core_PET_OWL_Combination_Vocabulary_Separation_Inconsistency_1_conclusion"),

@@ -1,0 +1,62 @@
+@prefix ns1: <http://www.w3.org/2007/rif#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+[] a ns1:Document ;
+    ns1:directives ( [ a ns1:Import ;
+                ns1:location "http://www.w3.org/2005/rules/test/repository/tc/Modeling_Brain_Anatomy/Modeling_Brain_Anatomy-import001.rdf" ;
+                ns1:profile "http://www.w3.org/ns/entailment/OWL-Direct" ] ) ;
+    ns1:payload [ a ns1:Group ;
+            ns1:sentences ( [ a ns1:Forall ;
+                        dc:description "entities that are bounded by a common gyri connection are connected to each other"^^xsd:string ;
+                        ns1:formula [ a ns1:Implies ;
+                                ns1:if [ a ns1:And ;
+                                        ns1:formulas ( [ a ns1:Frame ;
+                                                    ns1:object [ a ns1:Var ;
+                                                            ns1:varname "X" ] ;
+                                                    ns1:slots ( [ a ns1:Slot ;
+                                                                ns1:slotkey [ a ns1:Const ;
+                                                                        ns1:constIRI "http://example.org/testOntology.owl#isMAEBoundedBy"^^xsd:anyURI ] ;
+                                                                ns1:slotvalue [ a ns1:Var ;
+                                                                        ns1:varname "Z" ] ] ) ] [ a ns1:Frame ;
+                                                    ns1:object [ a ns1:Var ;
+                                                            ns1:varname "Y" ] ;
+                                                    ns1:slots ( [ a ns1:Slot ;
+                                                                ns1:slotkey [ a ns1:Const ;
+                                                                        ns1:constIRI "http://example.org/testOntology.owl#isMAEBoundedBy"^^xsd:anyURI ] ;
+                                                                ns1:slotvalue [ a ns1:Var ;
+                                                                        ns1:varname "Z" ] ] ) ] [ a ns1:Frame ;
+                                                    ns1:object [ a ns1:Var ;
+                                                            ns1:varname "X" ] ;
+                                                    ns1:slots ( [ a ns1:Slot ;
+                                                                ns1:slotkey [ a ns1:Const ;
+                                                                        ns1:constIRI "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"^^xsd:anyURI ] ;
+                                                                ns1:slotvalue [ a ns1:Const ;
+                                                                        ns1:constIRI "http://example.org/testOntology.owl#MaterialAnatomicalEntity"^^xsd:anyURI ] ] ) ] [ a ns1:Frame ;
+                                                    ns1:object [ a ns1:Var ;
+                                                            ns1:varname "Y" ] ;
+                                                    ns1:slots ( [ a ns1:Slot ;
+                                                                ns1:slotkey [ a ns1:Const ;
+                                                                        ns1:constIRI "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"^^xsd:anyURI ] ;
+                                                                ns1:slotvalue [ a ns1:Const ;
+                                                                        ns1:constIRI "http://example.org/testOntology.owl#MaterialAnatomicalEntity"^^xsd:anyURI ] ] ) ] [ a ns1:Frame ;
+                                                    ns1:object [ a ns1:Var ;
+                                                            ns1:varname "Z" ] ;
+                                                    ns1:slots ( [ a ns1:Slot ;
+                                                                ns1:slotkey [ a ns1:Const ;
+                                                                        ns1:constIRI "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"^^xsd:anyURI ] ;
+                                                                ns1:slotvalue [ a ns1:Const ;
+                                                                        ns1:constIRI "http://example.org/testOntology.owl#GyriConnection"^^xsd:anyURI ] ] ) ] ) ] ;
+                                ns1:then [ a ns1:Frame ;
+                                        ns1:object [ a ns1:Var ;
+                                                ns1:varname "X" ] ;
+                                        ns1:slots ( [ a ns1:Slot ;
+                                                    ns1:slotkey [ a ns1:Const ;
+                                                            ns1:constIRI "http://example.org/testOntology.owl#isMAEConnectedTo"^^xsd:anyURI ] ;
+                                                    ns1:slotvalue [ a ns1:Var ;
+                                                            ns1:varname "Y" ] ] ) ] ] ;
+                        ns1:vars ( [ a ns1:Var ;
+                                    ns1:varname "X" ] [ a ns1:Var ;
+                                    ns1:varname "Y" ] [ a ns1:Var ;
+                                    ns1:varname "Z" ] ) ] ) ] .

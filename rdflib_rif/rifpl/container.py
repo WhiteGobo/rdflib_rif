@@ -138,7 +138,7 @@ class MetaObject(PyParse_Parser):
         self.additional_information = additional_information
 
     @classmethod
-    def parse_rifpl(cls, iri=None, config_multi=None, config_single=None,
+    def parse_rifpl(cls, iri=None, config_multi=None, config_single:"Optional[Tuple[ObjFrame]]"=None,
                     constIRI=None):
         """
         :param constIRI: Im not sure where this option comes from.
@@ -151,12 +151,12 @@ class MetaObject(PyParse_Parser):
             add_info = list(it.chain.from_iterable(x.to_triples()
                                                    for x in config_multi))
         elif config_single is not None:
-
+            config_single = config_single[0]
             assert config_multi is None
-            raise NotImplementedError("single", config_single)
             add_info = list(config_single.to_triples())
+            #use frame base as identifier instead of iri
             if iri is None:
-                add_info[0][0]
+                iri = add_info[0][0]
         else:
             add_info = []
         return cls(iri, add_info)

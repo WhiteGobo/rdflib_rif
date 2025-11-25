@@ -7,6 +7,7 @@ from . import MultiplePattern
 from . import StackedFormula
 from . import OpenlistAsPattern
 from . import RifLocal
+from . import Meta1
 
 custom_test_data = [
         param(GroupPriorityBehaviour,
@@ -21,4 +22,6 @@ custom_test_data = [
               id="OpenlistAsPattern"),
         param(RifLocal,
               id="RifLocal"),
+        param(Meta1,
+              id="Meta1"),
         ]
