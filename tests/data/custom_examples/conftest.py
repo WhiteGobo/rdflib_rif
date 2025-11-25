@@ -6,6 +6,7 @@ from . import MultipleActionVars
 from . import MultiplePattern
 from . import StackedFormula
 from . import OpenlistAsPattern
+from . import RifLocal
 
 custom_test_data = [
         param(GroupPriorityBehaviour,
@@ -18,4 +19,6 @@ custom_test_data = [
               id="StackedFormula"),
         param(OpenlistAsPattern,
               id="OpenlistAsPattern"),
+        param(RifLocal,
+              id="RifLocal"),
         ]

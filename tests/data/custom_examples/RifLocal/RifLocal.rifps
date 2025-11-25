@@ -1,0 +1,6 @@
+Document(
+    Prefix(ex <http://example.com/>)
+    Group (
+      ex:output("add-args-as-constraints-from"^^rif:local) :- ex:input()
+      )
+    )

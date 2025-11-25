@@ -1,5 +1,4 @@
 import rdflib_rif
-from rdflib_rif.rifxml_validation import rif_schema
 from rdflib_rif.rifxml_validation import validate_rifxml
 from rdflib_rif import rifxml_validation
 
@@ -26,11 +25,6 @@ class TestParsingPlugin(unittest.TestCase):
         """Validates given file as rif.
         """
         rifxml_validation.validate_rifxml.main(filename)
-
-        with open(filename, "r") as f:
-            doc = etree.parse(f)
-        #print(rif_schema.validate(doc))
-        rif_schema.assertValid(doc)
 
 
 if __name__=='__main__':
