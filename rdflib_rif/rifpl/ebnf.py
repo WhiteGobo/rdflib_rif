@@ -69,7 +69,7 @@ class my_exc(pp.ParseFatalException):
 
     @classmethod
     def raise_if(cls, identifier=pp.Regex(".+")):
-        return identifier.setParseAction(cls._raise_this)
+        return identifier.set_parse_action(cls._raise_this)
 
     @classmethod
     def capture_any(cls):
@@ -113,19 +113,19 @@ class RIFPSParser:
         self._parser = self.__create_parser()
 
     def parseString(self, inputstring: str):
-        return self._parser.parseString(inputstring)
+        return self._parser.parse_string(inputstring)
 
     def _create_NumericLiteral(self):
         #from rdflib.plugins.sparql.parser import NumericLiteral 
         INTEGER = pp.Regex(r"[+-]?[0-9]+")
-        INTEGER.setParseAction(lambda x: rdflib.Literal(x[0], datatype=rdflib.XSD.integer))
+        INTEGER.set_parse_action(lambda x: rdflib.Literal(x[0], datatype=rdflib.XSD.integer))
 
         DECIMAL = pp.Regex(r"[+-]?[0-9]*\.[0-9]+")  # (?![eE])
-        DECIMAL.setParseAction(lambda x: rdflib.Literal(x[0], datatype=rdflib.XSD.decimal))
+        DECIMAL.set_parse_action(lambda x: rdflib.Literal(x[0], datatype=rdflib.XSD.decimal))
 
         EXPONENT_re = "[eE][+-]?[0-9]+"
         DOUBLE = pp.Regex(r"[+-]?[0-9]+\.[0-9]*%(e)s|\.([0-9])+%(e)s|[0-9]+%(e)s" % {"e": EXPONENT_re})
-        DOUBLE.setParseAction(lambda x: rdflib.Literal(x[0], datatype=rdflib.XSD.double))
+        DOUBLE.set_parse_action(lambda x: rdflib.Literal(x[0], datatype=rdflib.XSD.double))
 
         NumericLiteral = DOUBLE | DECIMAL | INTEGER
         return NumericLiteral.set_name("NumericLiteral")
@@ -177,25 +177,25 @@ class RIFPSParser:
                 _suppr("'''")\
                 + pp.Regex("(?:(?:'|'')?(?:[^'\\\\]|\\\\['ntbrf\\\\]))*")\
                 + _suppr("'''"))\
-                .setParseAction(_tmp)
+                .set_parse_action(_tmp)
 
         STRING_LITERAL_LONG2 = pp.Combine(
                 _suppr('"""')\
                 + pp.Regex('(?:(?:"|"")?(?:[^"\\\\]|\\\\["ntbrf\\\\]))*')\
                 + _suppr('"""'))\
-                .setParseAction(_tmp)
+                .set_parse_action(_tmp)
 
         STRING_LITERAL1 = pp.Combine(\
                 _suppr("'")\
                 + pp.Regex("(?:[^'\\n\\r\\\\]|\\\\['ntbrf\\\\])*", flags=re.U)\
                 + _suppr("'"))\
-                .setParseAction(_tmp)
+                .set_parse_action(_tmp)
 
         STRING_LITERAL2 = pp.Combine(\
                 _suppr('"')\
                 + pp.Regex('(?:[^"\\n\\r\\\\]|\\\\["ntbrf\\\\])*', flags=re.U)\
                 + _suppr('"'))\
-                .setParseAction(_tmp)
+                .set_parse_action(_tmp)
 
         LANGTAG = pp.Combine(_suppr("@")\
                 + pp.Regex("[a-zA-Z]+(?:-[a-zA-Z0-9]+)*"))
@@ -436,7 +436,7 @@ class RIFPSParser:
                 .set_debug(_DEBUG)\
                 .set_parse_action(ObjExists._parse_pyparsing)
 
-        NEGATEDFORMULA = ( _suppr(pp.oneOf('Not', 'INEG'))\
+        NEGATEDFORMULA = ( _suppr(pp.one_of('Not', 'INEG'))\
                 - _suppr('(') + _add_meta(FORMULA).set_results_name("formula")\
                 + _suppr(')')\
                 ).set_parse_action(ObjNotFormula._parse_pyparsing)\
